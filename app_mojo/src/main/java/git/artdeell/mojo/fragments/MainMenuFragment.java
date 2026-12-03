@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Toast;
@@ -21,7 +22,6 @@ import com.kdt.mcgui.mcVersionSpinner;
 
 import git.artdeell.mojo.CustomControlsActivity;
 import git.artdeell.mojo.R;
-
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.extra.ExtraConstants;
@@ -66,16 +66,34 @@ public class MainMenuFragment extends Fragment {
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
-
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
-
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
-
 
         mNewsButton.setOnLongClickListener((v)->{
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
             return true;
         });
+
+        // A short staggered entrance makes the home screen feel responsive without
+        // introducing a heavyweight animation dependency.
+        animateEntrance(mNewsButton, mDiscordButton, mCustomControlButton,
+                mInstallJarButton, mShareLogsButton, mOpenDirectoryButton,
+                mVersionSpinner, mEditProfileButton, mPlayButton);
+    }
+
+    private void animateEntrance(View... views) {
+        for (int i = 0; i < views.length; i++) {
+            View item = views[i];
+            item.setAlpha(0f);
+            item.setTranslationY(14f);
+            item.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay(i * 32L)
+                    .setDuration(240L)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        }
     }
 
     private void openGameDirectory(Context context) {
