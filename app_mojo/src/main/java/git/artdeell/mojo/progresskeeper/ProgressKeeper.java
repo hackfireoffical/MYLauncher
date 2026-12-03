@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 public class ProgressKeeper {
     private static final HashMap<String, List<ProgressListener>> sProgressListeners = new HashMap<>();
@@ -104,6 +105,26 @@ public class ProgressKeeper {
             return false;
         };
         addTaskCountListener(listener);
+    }
+
+    public static synchronized List<ActiveTask> getActiveTasks() {
+        ArrayList<ActiveTask> tasks = new ArrayList<>(sProgressStates.size());
+        for (Map.Entry<String, ProgressState> entry : sProgressStates.entrySet()) {
+            ProgressState state = entry.getValue();
+            Object[] args = state.varArg == null ? new Object[0] : state.varArg.clone();
+            tasks.add(new ActiveTask(entry.getKey(), state.progress, state.resid, args));
+        }
+        return tasks;
+    }
+
+    public static final class ActiveTask {
+        public final String key;
+        public final int progress;
+        public final int resourceId;
+        public final Object[] arguments;
+        private ActiveTask(String key, int progress, int resourceId, Object[] arguments) {
+            this.key = key; this.progress = progress; this.resourceId = resourceId; this.arguments = arguments;
+        }
     }
 
     public static synchronized int getTaskCount() {

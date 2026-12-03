@@ -54,6 +54,7 @@ public class MainMenuFragment extends Fragment {
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
+        Button mManageVersionsButton = view.findViewById(R.id.manage_versions_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
@@ -68,6 +69,7 @@ public class MainMenuFragment extends Fragment {
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
+        mManageVersionsButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(), InstanceManagerFragment.class, InstanceManagerFragment.TAG, null));
 
         mNewsButton.setOnLongClickListener((v)->{
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
@@ -77,7 +79,7 @@ public class MainMenuFragment extends Fragment {
         // A short staggered entrance makes the home screen feel responsive without
         // introducing a heavyweight animation dependency.
         animateEntrance(mNewsButton, mDiscordButton, mCustomControlButton,
-                mInstallJarButton, mShareLogsButton, mOpenDirectoryButton,
+                mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mManageVersionsButton,
                 mVersionSpinner, mEditProfileButton, mPlayButton);
     }
 
