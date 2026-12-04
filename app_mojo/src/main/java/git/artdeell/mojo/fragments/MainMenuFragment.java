@@ -10,6 +10,7 @@ import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -54,7 +55,7 @@ public class MainMenuFragment extends Fragment {
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
-        Button mManageVersionsButton = view.findViewById(R.id.manage_versions_button);
+        ImageButton mManageVersionsButton = view.findViewById(R.id.manage_versions_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
@@ -79,8 +80,8 @@ public class MainMenuFragment extends Fragment {
         // A short staggered entrance makes the home screen feel responsive without
         // introducing a heavyweight animation dependency.
         animateEntrance(mNewsButton, mDiscordButton, mCustomControlButton,
-                mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mManageVersionsButton,
-                mVersionSpinner, mEditProfileButton, mPlayButton);
+                mInstallJarButton, mShareLogsButton, mOpenDirectoryButton,
+                mVersionSpinner, mManageVersionsButton, mEditProfileButton, mPlayButton);
     }
 
     private void animateEntrance(View... views) {
