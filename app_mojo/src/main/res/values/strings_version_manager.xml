@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Version manager -->
+    <string name="vm_title">Manage version</string>
+    <string name="vm_open_button">Manage version</string>
+    <string name="vm_tab_overview">Overview</string>
+    <string name="vm_tab_mods">Mods</string>
+    <string name="vm_tab_saves">Saves</string>
+    <string name="vm_tab_resourcepacks">Resource packs</string>
+    <string name="vm_tab_shaderpacks">Shader packs</string>
+    <string name="vm_tab_screenshots">Screenshots</string>
+    <string name="vm_section_management">Management</string>
+    <string name="vm_section_quick_actions">Quick actions</string>
+    <string name="vm_edit_version">Edit version</string>
+    <string name="vm_export_log">Share running log</string>
+    <string name="vm_folder_version">Version folder</string>
+    <string name="vm_folder_saves">Saves folder</string>
+    <string name="vm_folder_resourcepacks">Resource pack folder</string>
+    <string name="vm_folder_shaderpacks">Shader pack folder</string>
+    <string name="vm_folder_mods">Mod folder</string>
+    <string name="vm_folder_screenshots">Screenshot folder</string>
+    <string name="vm_folder_logs">Log folder</string>
+    <string name="vm_folder_crash_reports">Crash report folder</string>
+    <string name="vm_search_hint">Search</string>
+    <string name="vm_import">Import</string>
+    <string name="vm_download">Download</string>
+    <string name="vm_refresh">Refresh</string>
+    <string name="vm_empty">Nothing here yet</string>
+    <string name="vm_no_instance">No version is selected</string>
+    <string name="vm_folder_missing">The folder does not exist yet</string>
+    <string name="vm_delete_title">Delete \"%1$s\"?</string>
+    <string name="vm_delete_message">This cannot be undone.</string>
+    <string name="vm_delete_failed">Could not delete %1$s</string>
+    <string name="vm_import_done">Imported %1$s</string>
+    <string name="vm_import_failed">Import failed</string>
+    <string name="vm_toggle_failed">Could not change the mod state</string>
+    <string name="vm_file_name">File name: %1$s</string>
+    <string name="vm_items_count">%1$d items</string>
+    <string name="vm_mobile_data_title">Warning</string>
+    <string name="vm_mobile_data_message">You are using mobile data. Continuing the download will consume data.</string>
+    <string name="vm_mobile_data_continue">Use anyway</string>
+</resources>
