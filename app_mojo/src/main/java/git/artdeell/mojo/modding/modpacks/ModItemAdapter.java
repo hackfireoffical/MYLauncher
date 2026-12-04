@@ -213,14 +213,15 @@ public class ModItemAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             mSourceView.setImageResource(getSourceDrawable(item.apiSource));
             if(mImageReceiver != null) mIconCache.cancelImage(mImageReceiver);
             mIconView.setImageBitmap(null);
-            mImageReceiver = mIconCache.getImage(item.imageUrl, (bitmap) -> {
+            mImageReceiver = (bitmap) -> {
                 mThumbnailBitmap = bitmap;
                 if(bitmap != null) {
                     RoundedBitmapDrawable rounded = RoundedBitmapDrawableFactory.create(itemView.getResources(), bitmap);
                     rounded.setCornerRadius(bitmap.getWidth() * mCornerDimensionCache);
                     mIconView.setImageDrawable(rounded);
                 }
-            });
+            };
+            mIconCache.getImage(mImageReceiver, item.imageUrl, item.imageUrl);
             if(hasExtended()) {
                 closeDetailedView();
                 setDetailedStateDefault();
