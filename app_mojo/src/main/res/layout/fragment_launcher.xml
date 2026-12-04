@@ -122,9 +122,9 @@
 
 	<com.kdt.mcgui.MineButton
 		android:id="@+id/play_button"
-		style="@style/MineButton"
+		style="@style/MojoLauncher.Button"
 		android:layout_width="match_parent"
 		android:layout_height="@dimen/_52sdp"
-		android:text="@string/play_button_play"
+		android:text="@string/main_play"
 		app:layout_constraintBottom_toBottomOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
