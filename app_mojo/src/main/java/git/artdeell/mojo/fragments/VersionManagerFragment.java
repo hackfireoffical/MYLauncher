@@ -51,6 +51,7 @@ import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.InstanceIconProvider;
 import git.artdeell.mojo.instances.Instances;
+import git.artdeell.mojo.modding.content.ModrinthContent;
 import git.artdeell.mojo.utils.FileUtils;
 import git.artdeell.mojo.utils.ModInfoReader;
 import git.artdeell.mojo.utils.UiAnim;
@@ -151,6 +152,18 @@ public class VersionManagerFragment extends Fragment {
         }
     }
 
+    private void openContentBrowser(Page page) {
+        String type;
+        switch (page) {
+            case RESOURCE_PACKS: type = ModrinthContent.TYPE_RESOURCE_PACK; break;
+            case SHADER_PACKS: type = ModrinthContent.TYPE_SHADER; break;
+            default: type = ModrinthContent.TYPE_MOD; break;
+        }
+        Bundle args = new Bundle();
+        args.putString(ContentBrowserFragment.ARG_TYPE, type);
+        Tools.swapFragment(requireActivity(), ContentBrowserFragment.class, ContentBrowserFragment.TAG, args);
+    }
+
     private File subDirectory(String name) {
         return new File(mGameDir, name);
     }
@@ -243,7 +256,8 @@ public class VersionManagerFragment extends Fragment {
             Button refreshButton = root.findViewById(R.id.vm_refresh);
             boolean importable = page == Page.MODS || page == Page.RESOURCE_PACKS || page == Page.SHADER_PACKS;
             importButton.setVisibility(importable ? View.VISIBLE : View.GONE);
-            downloadButton.setVisibility(View.GONE);
+            downloadButton.setVisibility(importable ? View.VISIBLE : View.GONE);
+            downloadButton.setOnClickListener(v -> openContentBrowser(page));
             importButton.setOnClickListener(v -> mImportLauncher.launch(null));
             refreshButton.setOnClickListener(v -> reload());
 
