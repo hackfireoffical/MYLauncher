@@ -39,4 +39,18 @@
     <string name="vm_mobile_data_title">Warning</string>
     <string name="vm_mobile_data_message">You are using mobile data. Continuing the download will consume data.</string>
     <string name="vm_mobile_data_continue">Use anyway</string>
+    <string name="vm_cb_title_mod">Download mods</string>
+    <string name="vm_cb_title_resourcepack">Download resource packs</string>
+    <string name="vm_cb_title_shader">Download shader packs</string>
+    <string name="vm_cb_search_hint">Search Modrinth</string>
+    <string name="vm_cb_search">Search</string>
+    <string name="vm_cb_filter">Only for %1$s</string>
+    <string name="vm_cb_no_results">No results</string>
+    <string name="vm_cb_error">Could not reach Modrinth</string>
+    <string name="vm_cb_choose_version">Choose a version</string>
+    <string name="vm_cb_no_versions">No compatible versions found</string>
+    <string name="vm_cb_downloading">Downloading %1$s</string>
+    <string name="vm_cb_downloaded">Downloaded %1$s</string>
+    <string name="vm_cb_download_failed">Download failed</string>
+    <string name="vm_cb_by">by %1$s</string>
 </resources>
