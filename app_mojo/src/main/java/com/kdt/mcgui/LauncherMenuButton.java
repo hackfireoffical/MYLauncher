@@ -15,6 +15,7 @@ import androidx.core.content.res.ResourcesCompat;
 
 
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.utils.UiAnim;
 
 import fr.spse.extended_view.ExtendedButton;
 
@@ -46,5 +47,12 @@ public class LauncherMenuButton extends ExtendedButton {
         sizes[0] = resources.getDimensionPixelSize(R.dimen._30sdp);
         getExtendedViewData().setSizeCompounds(sizes);
         postProcessDrawables();
+    }
+
+    @Override
+    public void setPressed(boolean pressed) {
+        boolean changed = pressed != isPressed();
+        super.setPressed(pressed);
+        if(changed) UiAnim.animatePress(this, pressed);
     }
 }

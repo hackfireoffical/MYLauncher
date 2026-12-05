@@ -16,6 +16,7 @@ import androidx.fragment.app.Fragment;
 import com.kdt.mcgui.ProgressLayout;
 
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.utils.MobileDataGuard;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.modding.ModloaderDownloadListener;
@@ -100,13 +101,17 @@ public abstract class ModVersionListFragment<T> extends Fragment implements Runn
     public boolean onChildClick(ExpandableListView expandableListView, View view, int i, int i1, long l) {
         if(!ProgressLayout.ensureNoOngoingTasks(getContext())) return true;
         Object forgeVersion = expandableListView.getExpandableListAdapter().getChild(i, i1);
+        MobileDataGuard.confirm(requireContext(), () -> startVersionDownload(forgeVersion));
+        return true;
+    }
+
+    private void startVersionDownload(Object forgeVersion) {
         ModloaderListenerProxy taskProxy = new ModloaderListenerProxy();
         Runnable downloadTask = createDownloadTask(forgeVersion, taskProxy);
         setTaskProxy(taskProxy);
         taskProxy.attachListener(this);
         mExpandableListView.setEnabled(false);
         new Thread(downloadTask).start();
-        return true;
     }
 
     @Override

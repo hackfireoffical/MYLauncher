@@ -29,6 +29,7 @@ import git.artdeell.mojo.extra.ExtraCore;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.utils.FileUtils;
+import git.artdeell.mojo.utils.UiAnim;
 
 import java.io.File;
 
@@ -54,6 +55,7 @@ public class MainMenuFragment extends Fragment {
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
+        Button mManageVersionButton = view.findViewById(R.id.manage_version_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
@@ -70,6 +72,12 @@ public class MainMenuFragment extends Fragment {
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
         mOpenDirectoryButton.setOnClickListener((v)-> openGameDirectory(v.getContext()));
+
+        mManageVersionButton.setOnClickListener(v ->
+                Tools.swapFragment(requireActivity(), VersionManagerFragment.class, VersionManagerFragment.TAG, null));
+
+        UiAnim.staggerIn(mNewsButton, mDiscordButton, mCustomControlButton, mInstallJarButton,
+                mShareLogsButton, mOpenDirectoryButton, mManageVersionButton, mPlayButton);
 
 
         mNewsButton.setOnLongClickListener((v)->{
